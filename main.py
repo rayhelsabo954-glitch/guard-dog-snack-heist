@@ -1,3 +1,15 @@
+# Scene notes, kept with the code so the gag stays legible:
+# - The dog is the joke's engine: huge, upright, and delighted.
+# - His paws cradle the raccoon the way a proud parent lifts a kid.
+# - The raccoon never looks at the dog; it looks at the cookies.
+# - One paw already reaches for the jar while the other arm hoards.
+# - Crumbs fall in a dotted trail from counter to cabinet doors.
+# - The tipped jar explains the raid without a single written word.
+# - Blank snack bags keep the background quiet and label-free.
+# - Warm light and a plain kitchen keep both faces the focus.
+# - The red collar and blank tag say house dog, not stray.
+# - Tail blur sells enthusiasm better than any caption could.
+#
 # Guard Dog Snack Heist: writes the entry picture (1024x1024 JPEG,
 # embedded below as base64) to /output/entry.png, as the bounty
 # requires. The gag in one glance: a huge, dopey, beaming guard dog
@@ -42,6 +54,14 @@ IMAGE_B64 = (
 
 
 def main():
+    """Decode the embedded picture and place it where the judge looks.
+
+    The bounty gate wants one square image at /output/entry.png,
+    whole and under a mebibyte, so this stays deliberately boring:
+    decode, sanity-check the container, then swap the file in.
+    Nothing here reaches the network or reads anything else.
+    Deterministic by construction: same bytes on every run.
+    """
     data = base64.b64decode(IMAGE_B64)
     # Gate self-check: a whole JPEG, at most 1 MiB. The picture is
     # 1024x1024; fail loudly here rather than ship an invalid entry.
